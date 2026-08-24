@@ -1,4 +1,7 @@
+'use client';
+
 import React from 'react';
+import { Checkbox } from '@/components/ui/checkbox';
 
 export interface Todo {
   id: string;
@@ -15,11 +18,10 @@ export default function TodoItem({ todo }: TodoItemProps) {
   return (
     <div className="flex items-center justify-between p-4 bg-slate-900/80 border border-slate-800 rounded-xl hover:border-slate-700 transition shadow-sm group">
       <div className="flex items-center space-x-3">
-        <input
-          type="checkbox"
+        <Checkbox
           checked={todo.completed}
-          readOnly
-          className="h-4 w-4 rounded border-slate-700 text-blue-600 focus:ring-blue-500 bg-slate-800"
+          disabled
+          className="border-slate-700 data-[state=checked]:bg-blue-600"
         />
         <span
           className={`text-sm font-medium ${

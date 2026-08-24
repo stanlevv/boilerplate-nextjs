@@ -1,8 +1,9 @@
 import React from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function Loading() {
   return (
-    <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-8 shadow-2xl space-y-6 animate-pulse">
+    <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-8 shadow-2xl space-y-6">
       <div className="flex items-center justify-center space-x-3 text-blue-400 py-4">
         <svg
           className="animate-spin h-7 w-7"
@@ -25,16 +26,16 @@ export default function Loading() {
           ></path>
         </svg>
         <span className="font-medium text-base text-slate-200">
-          Memuat Halaman Todo List (Simulasi Loading 3 Detik)...
+          Memuat Halaman Todo List (cmlabs-ui Skeleton)...
         </span>
       </div>
 
-      {/* Skeleton placeholders */}
-      <div className="h-10 bg-slate-800 rounded-lg w-full"></div>
+      {/* cmlabs-ui Skeleton Components */}
+      <Skeleton className="h-10 bg-slate-800 rounded-lg w-full" />
       <div className="space-y-3 pt-2">
-        <div className="h-14 bg-slate-800/80 rounded-xl w-full"></div>
-        <div className="h-14 bg-slate-800/80 rounded-xl w-full"></div>
-        <div className="h-14 bg-slate-800/80 rounded-xl w-full"></div>
+        <Skeleton className="h-14 bg-slate-800/80 rounded-xl w-full" />
+        <Skeleton className="h-14 bg-slate-800/80 rounded-xl w-full" />
+        <Skeleton className="h-14 bg-slate-800/80 rounded-xl w-full" />
       </div>
     </div>
   );
