@@ -1,46 +1,52 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { Input } from "@/app/components/ui/input";
-import { Button } from "@/app/components/ui/button";
-import { Label } from "@/app/components/ui/label";
-import { PlusCircle } from "lucide-react";
+import React, { useState } from 'react';
+import { Button } from '@/app/components/ui/button';
+import { Input } from '@/app/components/ui/input';
 
-interface TodoFormProps {
-  onAdd?: (text: string) => void;
-}
+type TodoFormProps = {
+  onAddTodo: (title: string) => void;
+};
 
-export function TodoForm({ onAdd }: TodoFormProps) {
-  const [inputVal, setInputVal] = useState("");
+export default function TodoForm({ onAddTodo }: TodoFormProps) {
+  // local state untuk controlled input form
+  const [title, setTitle] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!inputVal.trim()) return;
-    onAdd?.(inputVal.trim());
-    setInputVal("");
+
+    // Validasi sederhana: jangan izinkan input kosong atau hanya spasi
+    const trimmedTitle = title.trim();
+    if (!trimmedTitle) return;
+
+    // Kirim data ke komponen induk
+    onAddTodo(trimmedTitle);
+
+    // Reset input form
+    setTitle('');
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-2 w-full">
-      <Label htmlFor="todo-input" className="text-sm font-semibold text-foreground">
-        Tambah Tugas Baru
-      </Label>
-      <div className="flex gap-2">
+    <div className="mb-6 bg-white p-4 rounded-xl border border-gray-70">
+      <form onSubmit={handleSubmit} className="flex gap-2">
         <Input
-          id="todo-input"
           type="text"
-          placeholder="Contoh: Implementasi cmlabs UI guidelines..."
-          value={inputVal}
-          onChange={(e) => setInputVal(e.target.value)}
-          className="flex-1"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Tambahkan tugas baru..."
+          className="flex-1 bg-white"
+          variantSize="md"
         />
-        <Button type="submit" variant="default" className="shrink-0 gap-1.5">
-          <PlusCircle className="h-4 w-4" />
-          <span>Tambah</span>
+        <Button
+          type="submit"
+          disabled={!title.trim()}
+          variant="default"
+          size="md"
+        >
+          Tambah
         </Button>
-      </div>
-    </form>
+      </form>
+    </div>
   );
 }
-
-export default TodoForm;
+export { TodoForm };

@@ -1,87 +1,44 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { TodoItem, Todo } from "./TodoItem";
-import { TodoForm } from "./TodoForm";
-import { Callout } from "@/app/components/ui/callout";
-import { Badge } from "@/app/components/ui/badge";
-import { Separator } from "@/app/components/ui/separator";
-import { ListTodo, CheckCircle2 } from "lucide-react";
+import React from 'react';
+import TodoItem from './TodoItem';
+import { Todo } from '@/types/todo';
 
-interface TodoListProps {
-  initialTodos?: Todo[];
-}
+type TodoListProps = {
+  todos: Todo[];
+  onToggleTodo: (id: number) => void;
+  onDeleteTodo: (id: number) => void;
+};
 
-export function TodoList({ initialTodos = [] }: TodoListProps) {
-  const [todos, setTodos] = useState<Todo[]>(initialTodos);
-
-  const handleAddTodo = (text: string) => {
-    const newTodo: Todo = {
-      id: Date.now().toString(),
-      text,
-      completed: false,
-      category: "Feature",
-    };
-    setTodos((prev) => [newTodo, ...prev]);
-  };
-
-  const handleToggleTodo = (id: string) => {
-    setTodos((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t))
+export default function TodoList({ todos, onToggleTodo, onDeleteTodo }: TodoListProps) {
+  if (todos.length === 0) {
+    return (
+      <div className="text-center py-12 bg-white rounded-2xl border border-gray-100">
+        <p className="text-muted text-sm">Tidak ada tugas.</p>
+      </div>
     );
-  };
-
-  const handleDeleteTodo = (id: string) => {
-    setTodos((prev) => prev.filter((t) => t.id !== id));
-  };
-
-  const completedCount = todos.filter((t) => t.completed).length;
+  }
 
   return (
-    <div className="flex flex-col gap-6 w-full">
-      {/* Form Input Section */}
-      <TodoForm onAdd={handleAddTodo} />
-
-      <Separator />
-
-      {/* Header & Stats */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <ListTodo className="h-5 w-5 text-accent" />
-          <h2 className="text-base font-bold text-foreground">Daftar Tugas</h2>
-        </div>
-        <div className="flex items-center gap-2">
-          <Badge variant="blue" className="text-xs">
-            Total: {todos.length}
-          </Badge>
-          <Badge variant="green" className="text-xs">
-            Selesai: {completedCount}
-          </Badge>
-        </div>
+    <div className="mt-6">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-lg font-semibold text-gray-800">Daftar Tugas</h2>
+        <span className="text-xs bg-gray-70 text-gray-600 px-2.5 py-1 rounded-full font-medium">
+          {todos.length} item
+        </span>
       </div>
 
-      {/* Todo Items List */}
-      {todos.length === 0 ? (
-        <Callout
-          heading="Belum ada tugas"
-          className="bg-surface text-muted border border-border"
-        >
-          Tambahkan tugas baru melalui form di atas untuk mulai mencatat.
-        </Callout>
-      ) : (
-        <div className="flex flex-col gap-2.5">
-          {todos.map((todo) => (
-            <TodoItem
-              key={todo.id}
-              todo={todo}
-              onToggle={handleToggleTodo}
-              onDelete={handleDeleteTodo}
-            />
-          ))}
-        </div>
-      )}
+      <ul className="space-y-3">
+        {todos.map((todo) => (
+          <TodoItem
+            key={todo.id}
+            todo={todo}
+            onToggle={onToggleTodo}
+            onDelete={onDeleteTodo}
+          />
+        ))}
+      </ul>
     </div>
   );
 }
-
-export default TodoList;
+export { TodoList };

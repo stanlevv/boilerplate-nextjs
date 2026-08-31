@@ -1,64 +1,69 @@
-"use client";
+'use client';
 
-import { Checkbox } from "@/app/components/ui/checkbox";
-import { Badge } from "@/app/components/ui/badge";
-import { Button } from "@/app/components/ui/button";
-import { Trash2 } from "lucide-react";
+import React from 'react';
+import Link from 'next/link';
+import { Button } from '@/app/components/ui/button';
+import { Todo } from '@/types/todo';
 
-export interface Todo {
-  id: string;
-  text: string;
-  completed: boolean;
-  category?: string;
-}
+export type { Todo };
 
-interface TodoItemProps {
+type TodoItemProps = {
   todo: Todo;
-  onToggle?: (id: string) => void;
-  onDelete?: (id: string) => void;
-}
+  onToggle: (id: number) => void;
+  onDelete?: (id: number) => void;
+};
 
-export function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
+export default function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
   return (
-    <div className="flex items-center justify-between p-3.5 rounded-lg border border-border bg-white hover:border-accent/40 transition-colors shadow-sm gap-3">
-      <div className="flex items-center gap-3 min-w-0 flex-1">
-        <Checkbox
+    <li
+      className={`p-4 rounded-xl border flex items-center justify-between gap-3 transition-all duration-200 ${
+        todo.completed
+          ? 'bg-success-10/20 border-success-20'
+          : 'bg-white border-gray-100 hover:border-primary-70/40'
+      }`}
+    >
+      {/* Bagian Checklist & Judul Tugas */}
+      <div className="flex items-center gap-3 flex-1 min-w-0">
+        <input
           id={`todo-${todo.id}`}
+          type="checkbox"
           checked={todo.completed}
-          onCheckedChange={() => onToggle?.(todo.id)}
+          onChange={() => onToggle(todo.id)}
+          className="w-5 h-5 rounded text-primary-70 focus:ring-primary-70 cursor-pointer accent-primary-70"
         />
         <label
           htmlFor={`todo-${todo.id}`}
-          className={`text-sm font-medium cursor-pointer truncate select-none ${
-            todo.completed ? "line-through text-muted" : "text-foreground"
+          className={`text-base font-medium truncate cursor-pointer transition-all ${
+            todo.completed ? 'line-through text-gray-80' : 'text-dark-70'
           }`}
         >
-          {todo.text}
+          {todo.title}
         </label>
       </div>
 
+      {/* Aksi: Detail & Hapus */}
       <div className="flex items-center gap-2 shrink-0">
-        {todo.category && (
-          <Badge variant={todo.completed ? "gray" : "blue"} className="text-xs">
-            {todo.category}
-          </Badge>
-        )}
-        <Badge variant={todo.completed ? "green" : "yellow"} className="text-xs">
-          {todo.completed ? "Selesai" : "Pending"}
-        </Badge>
+        <Link
+          href={`/task/${todo.id}`}
+          className="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-primary-10 text-primary-90 hover:bg-primary-20 transition-colors"
+        >
+          Detail &rarr;
+        </Link>
+
         {onDelete && (
           <Button
-            variant="ghost"
-            className="h-8 w-8 p-0 text-muted hover:text-danger-70 hover:bg-danger-10 rounded-md"
+            type="button"
             onClick={() => onDelete(todo.id)}
-            aria-label="Hapus tugas"
+            title="Hapus tugas"
+            variant="destructive"
+            size="xs"
+            className="text-xs font-medium"
           >
-            <Trash2 className="h-4 w-4" />
+            Hapus
           </Button>
         )}
       </div>
-    </div>
+    </li>
   );
 }
-
-export default TodoItem;
+export { TodoItem };
